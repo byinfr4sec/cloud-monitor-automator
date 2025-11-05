@@ -1,0 +1,24 @@
+# config.yaml
+aws:
+  region: us-east-1
+  instances:
+    - instance_id: i-1234567890abcdef0
+      name: webserver-01
+    - instance_id: i-0987654321fedcba0
+      name: dbserver-01
+
+metrics:
+  cpu:
+    threshold: 80
+    period: 300      # segundos (5 min)
+    statistic: Average
+  memory:            # Opcional (requer CloudWatch Agent)
+    enabled: false
+    threshold: 85
+
+telegram:
+  bot_token: "123456789:ABCdefGhIJKlmnoPQRstuVWXyz"
+  chat_id: "-1001234567890"  # ID do canal/grupo
+
+schedule:
+  interval_minutes: 5
